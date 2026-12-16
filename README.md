@@ -20,10 +20,10 @@
 |:--|:--|:--|
 | [RÄIQKÖNEN](#r%C3%A4iqk%C3%B6nen) | 12-DOF quadruped platform for developing terrain-aware walking | ESP32 · PCA9685 · C++ |
 | [FumeGuard AI](https://github.com/exotic-namruth/fumeguard-ai) | Gas detection prototype with live telemetry and dashboard | ESP32 · MQTT |
-| [Quenchometer](https://github.com/exotic-namruth/quenchometer) | Cooling-curve analysis and reporting software for a thermal quenchometer | Python · desktop software |
 | [DVD-R portrait etching](https://github.com/exotic-namruth/dvdr-portrait-etching) | Tools for laser etching portraits onto DVD-R media, with disc geometry calibration | Python · Linux SG_IO |
-| [IDEA Lab](https://github.com/exotic-namruth/ID-LB) | Infrastructure and deployment tooling for the lab | Linux · Bash |
-| [LoRa SX1278](https://github.com/exotic-namruth/LoRa-SX1278-Ra-02) | Radio experiments and circuit notes for ESP8266 and ESP32 | LoRa · Arduino |
+| [LoRa SX1278 · fork](https://github.com/exotic-namruth/LoRa-SX1278-Ra-02) | Circuit diagram and radio examples for ESP8266 and ESP32 | LoRa · Arduino |
+| [R-EQ-N](https://github.com/exotic-namruth/R-EQ-N) | Personal website | HTML · CSS |
+| [Automatic Bell System](https://github.com/exotic-namruth/AUTO-MATIC-BELL-SYSTEM) | Automatic bell system | Embedded C++ |
 
 ## RÄIQKÖNEN
 
