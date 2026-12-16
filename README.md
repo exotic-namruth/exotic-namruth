@@ -1,90 +1,74 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
-  <img alt="Namruth S — Embedded Systems · Robotics · Firmware" src="assets/header-dark.svg" width="100%">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
+    <img alt="Namruth S — Embedded Systems, Robotics, Firmware" src="assets/header-dark.svg" width="100%">
+  </picture>
+</p>
 
-<br>
+<p align="center">
+  <strong>Embedded systems, from sensor front-end to field-ready robot.</strong><br>
+  I work across firmware, electronics, mechanical integration and the software people use to operate a system.<br>
+  <a href="https://www.linkedin.com/in/namruth-s-80122b31a">LinkedIn</a> ·
+  <a href="mailto:exotic.namruth@gmail.com">Email</a> ·
+  Bengaluru, India
+</p>
 
-I design and build embedded systems — mostly robots. My work spans firmware, electronics and mechanical integration, and I usually own a system end to end: sensor selection and front-end, power, wiring, firmware architecture, comms link, and the operator interface.
+## Selected work
 
-I care about systems that behave predictably under load, fail in known ways, and are documented well enough that someone else can pick them up.
+| Project | What it does | Built with |
+|:--|:--|:--|
+| [RÄIQKÖNEN](#r%C3%A4iqk%C3%B6nen) | 12-DOF quadruped platform for developing terrain-aware walking | ESP32 · PCA9685 · C++ |
+| [FumeGuard AI](https://github.com/exotic-namruth/fumeguard-ai) | Gas detection prototype with live telemetry and dashboard | ESP32 · MQTT |
+| [Quenchometer](https://github.com/exotic-namruth/quenchometer) | Cooling-curve analysis and reporting software for a thermal quenchometer | Python · desktop software |
+| [DVD-R portrait etching](https://github.com/exotic-namruth/dvdr-portrait-etching) | Tools for laser etching portraits onto DVD-R media, with disc geometry calibration | Python · Linux SG_IO |
+| [IDEA Lab](https://github.com/exotic-namruth/ID-LB) | Infrastructure and deployment tooling for the lab | Linux · Bash |
+| [LoRa SX1278](https://github.com/exotic-namruth/LoRa-SX1278-Ra-02) | Radio experiments and circuit notes for ESP8266 and ESP32 | LoRa · Arduino |
 
-<br>
+## RÄIQKÖNEN
 
-### Engineering focus
-
-| Discipline | What that looks like in practice |
-|:--|:--|
-| **Real-time firmware** | FreeRTOS task partitioning on dual-core ESP32 — control path pinned to one core, sensor acquisition on the other, so actuator commands are not delayed by sensor I/O |
-| **Motion control** | 12-DOF quadruped gait engine: per-joint calibration, interpolated trajectories, wave / ripple / crawl gaits |
-| **Sensing & instrumentation** | Magnetometer + inductance-to-digital (LDC1000) screening, self-potential / induced-polarisation electrode front-end through an AD620 in-amp |
-| **Wireless & comms** | LoRa-only command, telemetry and image relay designed to keep working while 2.4 GHz is jammed; dual-AP channel isolation; MQTT telemetry |
-| **Robotics integration** | Rocker-bogie rover, pipe-inspection crawler, 6-axis arm driven from RoboDK over serial |
-| **Embedded Linux** | Raspberry Pi 4 (Debian 13) as rover main controller — motor drivers, UART bridge to radio node, sensor fusion and mapping |
-| **Hardware** | Schematic and PCB layout in KiCad, power budgeting, Li-ion + boost-converter power trees |
-
-<br>
-
-### RÄIQKÖNEN — quadruped platform
-
-Long-running project: a four-legged robot built as a test bed for legged locomotion on terrain where wheels fail. It started as open-loop servo choreography and is being taken, one layer at a time, towards closed-loop, kinematics-driven walking.
+A four-legged robot built as a test bed for walking on terrain where wheels struggle. The current platform has calibrated joints and a gait library; the next step is closing the loop with inverse kinematics and IMU feedback.
 
 ```mermaid
 flowchart LR
-    CMD["Command input<br/>(serial)"] --> GAIT["Gait engine<br/>phase scheduler"]
-    GAIT --> TRAJ["Joint trajectory<br/>interpolation"]
-    TRAJ -->|"I²C"| PWM["PCA9685<br/>16-ch PWM @ 50 Hz"]
-    PWM --> LEGS["4 legs × 3 joints<br/>hip · knee · ankle"]
-    IMU["IMU"] -.->|"planned"| GAIT
-    IK["Leg IK"] -.->|"in progress"| TRAJ
+    CMD["Serial command"] --> GAIT["Gait phase scheduler"]
+    GAIT --> TRAJ["Joint trajectory interpolation"]
+    TRAJ -->|I²C| PWM["PCA9685 · 50 Hz"]
+    PWM --> LEGS["4 legs · 12 joints"]
+    IK["Inverse kinematics · in progress"] -.-> TRAJ
+    IMU["IMU stabilisation · planned"] -.-> GAIT
 ```
 
-| Layer | State |
+| Working now | Next |
 |:--|:--|
-| 12-DOF mechanism, servo calibration table, PCA9685 drive | Done |
-| Gait library — wave, ripple, crawl, phoenix; posture set | Done |
-| Inverse kinematics for foot placement in Cartesian space | In progress |
-| IMU feedback for body levelling and slope compensation | Next |
-| Move to STM32 + FreeRTOS with fixed-rate control loop | Planned |
-| Custom carrier PCB (power distribution, servo headers, IMU) | Planned |
+| Wave, ripple, crawl and phoenix gaits; posture control; per-joint calibration | Cartesian foot placement with inverse kinematics |
+| 12-DOF mechanism driven by PCA9685 | IMU body levelling, then a fixed-rate STM32 control loop |
 
 Named after Kimi Räikkönen.
 
-<br>
+## Other systems
 
-### Other systems
+- **Seabed deposit sensor** — two-stage sensing state machine for classifying metal-rich deposits *(SIH 2026, MoES / NCPOR)*.
+- **L.O.C.U.S.T.** — surveillance rover designed to keep command, telemetry and still-image relay on 433 MHz LoRa when Wi-Fi is unavailable.
+- **Sewer inspection robot** — teleoperated crawler with a drill and camera turret, using separate radios for video and control.
+- **INEXIA** — six-axis arm with RoboDK-planned trajectories streamed to its controller.
+- **ARGUS** — scanning radar node publishing MQTT data to a live dashboard.
 
-| System | Problem | Disciplines |
-|:--|:--|:--|
-| **Seabed deposit sensor** | Classify metal-rich seafloor deposits with a two-stage screen → confirm sensing state machine *(SIH 2026, MoES / NCPOR)* | Instrumentation, analog front-end, sealed enclosure |
-| **L.O.C.U.S.T.** | Surveillance rover that must operate with no Wi-Fi at all — control, telemetry and still images over 433 MHz LoRa | RF link design, Embedded Linux, odometry |
-| **Sewer inspection robot** | Teleoperated crawler with drill and camera turret; video and control on separate radios to remove contention | FreeRTOS, motor control, IMU |
-| **INEXIA** | 6-axis arm with trajectories planned in RoboDK and streamed to the controller | Kinematics, host ↔ MCU protocol |
-| **ARGUS** | Scanning radar node publishing over MQTT to a live web dashboard | IoT, data pipeline |
+## Toolkit
 
-<br>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=c,cpp,py,arduino,raspberrypi,linux,git,vscode&theme=dark" alt="C, C++, Python, Arduino, Raspberry Pi, Linux, Git and VS Code" />
+</p>
 
-### Toolchain
+**Firmware** · C / C++ · FreeRTOS · ESP-IDF · I²C · SPI · UART · PWM<br>
+**Hardware** · KiCad · analog front-ends · power design · bench instrumentation<br>
+**Comms** · LoRa · Wi-Fi SoftAP · MQTT<br>
+**Host tools** · Python · OpenCV · RoboDK API
 
-<a href="#"><img src="https://skillicons.dev/icons?i=c,cpp,py,arduino,raspberrypi,linux,git,vscode&theme=dark" alt="C, C++, Python, Arduino, Raspberry Pi, Linux, Git, VS Code" /></a>
+## On the bench
 
-**Silicon** — ESP32 · STM32 · ATmega · Raspberry Pi<br>
-**Firmware** — C / C++ · FreeRTOS · ESP-IDF / Arduino · I²C · SPI · UART · PWM<br>
-**Comms** — LoRa (SX127x) · Wi-Fi SoftAP · MQTT<br>
-**Hardware** — KiCad · bench instrumentation · Li-ion power design<br>
-**Host side** — Python · OpenCV · RoboDK API
+- Bringing inverse kinematics to RÄIQKÖNEN, then adding IMU-based stabilisation.
+- Learning STM32 HAL / LL and timer-driven control with a fixed-rate loop.
+- Combining wheel odometry, IMU and ToF for rover mapping.
 
-<br>
-
-### Currently
-
-- Closing the loop on RÄIQKÖNEN — IK first, then IMU-based stabilisation
-- Learning STM32 HAL / LL and timer-driven control loops properly, not through abstractions
-- Sensor fusion for wheel-odometry + IMU + ToF mapping on the LoRa rover
-
-<br>
-
----
-
-<sub>[LinkedIn](https://www.linkedin.com/in/namruth-s-80122b31a) · [exotic.namruth@gmail.com](mailto:exotic.namruth@gmail.com) · Bengaluru, India</sub>
+<p align="center"><sub>Build carefully. Test on hardware. Leave notes for the next person.</sub></p>
