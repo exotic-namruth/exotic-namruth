@@ -1,74 +1,34 @@
-<p align="center">
+<a href="https://exotic-namruth.github.io">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
-    <img alt="Namruth S — Embedded Systems, Robotics, Firmware" src="assets/header-dark.svg" width="100%">
+    <img alt="Namruth S. A recorded run of a rover mapping two rooms by itself, in simulation." src="assets/header-light.svg" width="100%">
   </picture>
-</p>
+</a>
 
-<p align="center">
-  <strong>Embedded systems, from sensor front-end to field-ready robot.</strong><br>
-  I work across firmware, electronics, mechanical integration and the software people use to operate a system.<br>
-  <a href="https://www.linkedin.com/in/namruth-s-80122b31a">LinkedIn</a> ·
-  <a href="mailto:exotic.namruth@gmail.com">Email</a> ·
-  Bengaluru, India
-</p>
+I build embedded systems: the firmware, the electronics around it, and the software people use to run it. Currently at the REVA AICTE IDEA Lab in Bengaluru.
 
-## Selected work
+**[See the work](https://exotic-namruth.github.io)**, with live models you can drive in the browser. Or reach me on [LinkedIn](https://www.linkedin.com/in/namruth-s-80122b31a) or by [email](mailto:exotic.namruth@gmail.com).
 
-| Project | What it does | Built with |
+## Systems
+
+| | What it does | Where it stands |
 |:--|:--|:--|
-| [RÄIQKÖNEN](#r%C3%A4iqk%C3%B6nen) | 12-DOF quadruped platform for developing terrain-aware walking | ESP32 · PCA9685 · C++ |
-| [FumeGuard AI](https://github.com/exotic-namruth/fumeguard-ai) | Gas detection prototype with live telemetry and dashboard | ESP32 · MQTT |
-| [DVD-R portrait etching](https://github.com/exotic-namruth/dvdr-portrait-etching) | Tools for laser etching portraits onto DVD-R media, with disc geometry calibration | Python · Linux SG_IO |
-| [LoRa SX1278 · fork](https://github.com/exotic-namruth/LoRa-SX1278-Ra-02) | Circuit diagram and radio examples for ESP8266 and ESP32 | LoRa · Arduino |
-| [R-EQ-N](https://github.com/exotic-namruth/R-EQ-N) | Personal website | HTML · CSS |
-| [Automatic Bell System](https://github.com/exotic-namruth/AUTO-MATIC-BELL-SYSTEM) | Automatic bell system | Embedded C++ |
+| [**Gas pressure test rig**](https://exotic-namruth.github.io/#rig) | Holds exact chamber pressure with two on/off valves instead of a proportional regulator. ESP32-S3, FreeRTOS | Measured on the rig: 1 to 4 bar steps, within ±0.10 bar for 94 to 99% of the hold |
+| [**L.O.C.U.S.T. rover**](https://exotic-namruth.github.io/#locust) | Maps rooms by itself and reports over LoRa, with no Wi-Fi. Python SLAM on a Raspberry Pi | Measured on the rover: wheels stop within 0.42 s of losing the link. The map above is a simulated run |
+| [**SEOS**](https://exotic-namruth.github.io/#seos) | Shows classrooms the electricity they waste. ESP32, ESP-NOW, radar, energy metering | Deployed in two classrooms |
+| [**RÄIQKÖNEN**](https://exotic-namruth.github.io/#raikkonen) | Twelve-joint quadruped with inverse kinematics and four gaits. Raspberry Pi, PCA9685 | Open loop today; motion-sensor feedback is next |
+| [**MeetMark**](https://exotic-namruth.github.io/#meetmark) | Attendance backed by fingerprint and a rotating room code. ESP32, Kotlin, Node.js | Server and fingerprint pad running; full classroom trial still to do |
 
-## RÄIQKÖNEN
+## Public code
 
-A four-legged robot built as a test bed for walking on terrain where wheels struggle. The current platform has calibrated joints and a gait library; the next step is closing the loop with inverse kinematics and IMU feedback.
+- [dvdr-portrait-etching](https://github.com/exotic-namruth/dvdr-portrait-etching): draws images into the data side of a DVD-R, with drive timing measured and corrected
+- [fumeguard-ai](https://github.com/exotic-namruth/fumeguard-ai): gas detector with live telemetry. First place, ProtoForge AI 2026, with team NIRVANA
+- [AUTO-MATIC-BELL-SYSTEM](https://github.com/exotic-namruth/AUTO-MATIC-BELL-SYSTEM): networked bell controller
 
-```mermaid
-flowchart LR
-    CMD["Serial command"] --> GAIT["Gait phase scheduler"]
-    GAIT --> TRAJ["Joint trajectory interpolation"]
-    TRAJ -->|I²C| PWM["PCA9685 · 50 Hz"]
-    PWM --> LEGS["4 legs · 12 joints"]
-    IK["Inverse kinematics · in progress"] -.-> TRAJ
-    IMU["IMU stabilisation · planned"] -.-> GAIT
-```
+## Next
 
-| Working now | Next |
-|:--|:--|
-| Wave, ripple, crawl and phoenix gaits; posture control; per-joint calibration | Cartesian foot placement with inverse kinematics |
-| 12-DOF mechanism driven by PCA9685 | IMU body levelling, then a fixed-rate STM32 control loop |
+An ESP32-P4 servo controller for RÄIQKÖNEN with no SDK: my own startup code, linker script and drivers, ending in a fixed-rate control loop with its jitter measured on a scope. Planned, not started.
 
-Named after Kimi Räikkönen.
+## Tools I work with
 
-## Other systems
-
-- **Seabed deposit sensor** — two-stage sensing state machine for classifying metal-rich deposits *(SIH 2026, MoES / NCPOR)*.
-- **L.O.C.U.S.T.** — surveillance rover designed to keep command, telemetry and still-image relay on 433 MHz LoRa when Wi-Fi is unavailable.
-- **Sewer inspection robot** — teleoperated crawler with a drill and camera turret, using separate radios for video and control.
-- **INEXIA** — six-axis arm with RoboDK-planned trajectories streamed to its controller.
-- **ARGUS** — scanning radar node publishing MQTT data to a live dashboard.
-
-## Toolkit
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=c,cpp,py,arduino,raspberrypi,linux,git,vscode&theme=dark" alt="C, C++, Python, Arduino, Raspberry Pi, Linux, Git and VS Code" />
-</p>
-
-**Firmware** · C / C++ · FreeRTOS · ESP-IDF · I²C · SPI · UART · PWM<br>
-**Hardware** · KiCad · analog front-ends · power design · bench instrumentation<br>
-**Comms** · LoRa · Wi-Fi SoftAP · MQTT<br>
-**Host tools** · Python · OpenCV · RoboDK API
-
-## On the bench
-
-- Bringing inverse kinematics to RÄIQKÖNEN, then adding IMU-based stabilisation.
-- Learning STM32 HAL / LL and timer-driven control with a fixed-rate loop.
-- Combining wheel odometry, IMU and ToF for rover mapping.
-
-<p align="center"><sub>Build carefully. Test on hardware. Leave notes for the next person.</sub></p>
+C, C++, Python, FreeRTOS and Kotlin. LoRa, Bluetooth LE, ESP-NOW, I²C, SPI and UART. Analog front ends, motor and servo control, signal processing, Linux and Fusion 360.
